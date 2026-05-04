@@ -2,6 +2,22 @@
 
 Enterprise-grade Academic Information Management System. A decoupled full-stack application leveraging .NET 8, React, and SQL Server to streamline student enrollment, faculty assignments, and grading workflows.
 
+## 📖 Project Overview
+
+This project is a modern, full-stack Student Information System (SIS) built to streamline academic management. It provides a centralized platform where administrators, faculty members, and students can interact seamlessly.
+
+### Core Architecture
+- **Frontend**: A high-performance Single Page Application (SPA) built with **React** and **Vite**. It uses **Tailwind CSS** for modern styling and **React Hook Form** for robust data entry.
+- **Backend**: A scalable REST API built on **ASP.NET Core 8/10**. It follows clean architecture principles, separating business logic from the data access layer.
+- **Security**: Implements the **OpenID Connect (OIDC)** protocol using **OpenIddict**. This ensures industry-standard security for login, token issuance, and resource protection.
+- **Database**: Uses **SQL Server** with **Entity Framework Core (Migrations)**, ensuring a strongly-typed and version-controlled database schema.
+
+### User Roles & Permissions
+- **Administrator**: Full control over the system, including managing faculty assignments, adding subjects, and monitoring system logs.
+- **Faculty**: Can manage assigned subjects, view enrolled students, conduct exams, and input grades.
+- **Student**: Can view available subjects, enroll in courses, take online exams, and track their academic progress/grades.
+
+
 ## 🚀 Features
 
 - **Dashboard**: Real-time overview of stats.
@@ -10,6 +26,18 @@ Enterprise-grade Academic Information Management System. A decoupled full-stack 
 - **Exam Management**: Start/stop exams and automated result processing.
 - **Secure Authentication**: Built with OpenIddict (OIDC) and JWT.
 - **Modern UI**: Fully responsive design using React, Tailwind CSS, and Bootstrap.
+
+## 🔄 System Workflow
+
+1. **Authentication**: Users log in using their credentials. The system issues a JWT via OpenIddict.
+2. **Subject Management**: Admins add subjects and assign them to faculty members.
+3. **Enrollment**: Students browse assigned subjects and enroll in their chosen courses.
+4. **Examination & Grading**: Faculty members trigger exam windows. Students take exams, and faculty members record results, which are then visible in the student's grade history.
+
+## 🛠️ API Documentation
+The backend includes built-in **Swagger/OpenAPI** documentation. Once the server is running, you can explore and test the API endpoints at:
+`https://localhost:7264/swagger`
+
 
 ## 🛠️ Tech Stack
 
