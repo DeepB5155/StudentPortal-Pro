@@ -1,89 +1,132 @@
-# Student Portal - Full Stack Web Application
+# 🎓 Student Portal - Enterprise Management System
 
-Enterprise-grade Academic Information Management System. A decoupled full-stack application leveraging .NET 8, React, and SQL Server to streamline student enrollment, faculty assignments, and grading workflows.
+[![.NET](https://img.shields.io/badge/.NET-8.0%2B-512BD4?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/)
+[![React](https://img.shields.io/badge/React-18.0%2B-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.0%2B-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.0%2B-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE.txt)
+
+A sophisticated, full-stack **Student Information System (SIS)** designed to revolutionize academic administration. This platform provides a seamless, secure, and intuitive experience for Administrators, Faculty, and Students.
+
+---
+
+## 📑 Table of Contents
+- [📖 Project Overview](#-project-overview)
+- [✨ Key Features](#-key-features)
+- [🏗️ System Architecture](#-system-architecture)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [📂 Project Structure](#-project-structure)
+- [🚀 Quick Start](#-quick-start)
+- [🔒 Security & Authentication](#-security--authentication)
+- [📄 License](#-license)
+
+---
 
 ## 📖 Project Overview
 
-This project is a modern, full-stack Student Information System (SIS) built to streamline academic management. It provides a centralized platform where administrators, faculty members, and students can interact seamlessly.
-
-### Core Architecture
-- **Frontend**: A high-performance Single Page Application (SPA) built with **React** and **Vite**. It uses **Tailwind CSS** for modern styling and **React Hook Form** for robust data entry.
-- **Backend**: A scalable REST API built on **ASP.NET Core 8/10**. It follows clean architecture principles, separating business logic from the data access layer.
-- **Security**: Implements the **OpenID Connect (OIDC)** protocol using **OpenIddict**. This ensures industry-standard security for login, token issuance, and resource protection.
-- **Database**: Uses **SQL Server** with **Entity Framework Core (Migrations)**, ensuring a strongly-typed and version-controlled database schema.
+The **Student Portal** is an enterprise-grade solution built to handle the complexities of modern educational institutions. It bridges the gap between administrative oversight and student engagement through a centralized, high-performance web application.
 
 ### User Roles & Permissions
-- **Administrator**: Full control over the system, including managing faculty assignments, adding subjects, and monitoring system logs.
-- **Faculty**: Can manage assigned subjects, view enrolled students, conduct exams, and input grades.
-- **Student**: Can view available subjects, enroll in courses, take online exams, and track their academic progress/grades.
+| Role | Permissions |
+| :--- | :--- |
+| **Admin** | Manage users, assign faculty to subjects, monitor audit logs, system configuration. |
+| **Faculty** | Conduct exams, manage student grades, view enrolled rosters for assigned subjects. |
+| **Student** | Subject enrollment, online examination, real-time grade tracking, profile management. |
 
+---
 
-## 🚀 Features
+## ✨ Key Features
 
-- **Dashboard**: Real-time overview of stats.
-- **Student Management**: Profiles, subject enrollment, and grade history.
-- **Faculty Dashboard**: Subject assignment and student grading.
-- **Exam Management**: Start/stop exams and automated result processing.
-- **Secure Authentication**: Built with OpenIddict (OIDC) and JWT.
-- **Modern UI**: Fully responsive design using React, Tailwind CSS, and Bootstrap.
+- **Interactive Dashboard**: Real-time analytics and status updates for all user types.
+- **Role-Based Access Control (RBAC)**: Fine-grained security using OIDC and JWT.
+- **Automated Exam Workflow**: Start/Stop exam sessions with instant availability for enrolled students.
+- **Grading System**: Seamless grade entry for faculty and historical tracking for students.
+- **Responsive Design**: Optimized for desktop, tablet, and mobile devices.
+- **Swagger Documentation**: Interactive API testing environment out-of-the-box.
 
-## 🔄 System Workflow
+---
 
-1. **Authentication**: Users log in using their credentials. The system issues a JWT via OpenIddict.
-2. **Subject Management**: Admins add subjects and assign them to faculty members.
-3. **Enrollment**: Students browse assigned subjects and enroll in their chosen courses.
-4. **Examination & Grading**: Faculty members trigger exam windows. Students take exams, and faculty members record results, which are then visible in the student's grade history.
+## 🏗️ System Architecture
 
-## 🛠️ API Documentation
-The backend includes built-in **Swagger/OpenAPI** documentation. Once the server is running, you can explore and test the API endpoints at:
-`https://localhost:7264/swagger`
+The application follows a decoupled **Client-Server architecture**:
 
+- **Backend**: Built with **ASP.NET Core 8**, leveraging **OpenIddict** for OAuth2/OIDC. It uses a **Repository Pattern** and **Service Layer** for clean separation of concerns.
+- **Frontend**: A high-speed **React** SPA powered by **Vite**, utilizing **TypeScript** for type safety and **Tailwind CSS** for a premium look and feel.
+- **Database**: **SQL Server** managed via **Entity Framework Core**, providing a reliable and scalable data foundation.
+
+---
 
 ## 🛠️ Tech Stack
 
-- **Backend**: ASP.NET Core 8 Web API
-- **Frontend**: React 18, TypeScript, Vite
-- **Database**: SQL Server (Entity Framework Core)
-- **Security**: OpenIddict, JWT Bearer Authentication
-- **Styling**: Tailwind CSS, Bootstrap, React Icons
+### Backend
+- **Framework**: .NET 8.0
+- **Security**: OpenIddict (OIDC), Identity Core
+- **ORM**: Entity Framework Core
+- **Database**: MS SQL Server
 
-## 📋 Prerequisites
+### Frontend
+- **Library**: React 18
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS, Bootstrap 5
+- **State/Logic**: React Hook Form, Axios, JWT-Decode
 
+---
+
+## 📂 Project Structure
+
+```bash
+├── 📁 QuickApp8.0.Server   # ASP.NET Core Web API
+│   ├── 📁 Controllers      # API Endpoints
+│   ├── 📁 Core             # Entities, Interfaces, and Services
+│   ├── 📁 Migrations       # Database Schema History
+│   └── Program.cs          # App Entry & Service Configuration
+├── 📁 quickapp8.0.client   # React TypeScript Frontend
+│   ├── 📁 src              # Source Code
+│   │   ├── 📁 components   # Reusable UI Components
+│   │   ├── 📁 pages        # Dashboard & Feature Pages
+│   │   └── 📁 auth         # Security Logic
+│   └── vite.config.ts      # Vite Configuration
+└── QuickApp8.0.sln         # Visual Studio Solution
+```
+
+---
+
+## 🚀 Quick Start
+
+### 📋 Prerequisites
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 - [Node.js](https://nodejs.org/) (v18 or later)
-- [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) (Express or LocalDB)
+- [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
 
-## ⚙️ Setup and Installation
+### ⚙️ Installation
 
-### 1. Database Setup
-The project uses SQL Server. By default, it is configured to use LocalDB.
-- Navigate to the server directory: `cd QuickApp8.0.Server`
-- Apply migrations to create the database:
-  ```powershell
-  dotnet ef database update
-  ```
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/DeepB5155/StudentPortal-Pro.git
+   ```
 
-### 2. Run the Backend
-- In the `QuickApp8.0.Server` directory:
-  ```powershell
-  dotnet run
-  ```
-- The Swagger documentation will be available at `https://localhost:7264/swagger`.
+2. **Database Setup**
+   ```powershell
+   cd QuickApp8.0.Server
+   dotnet ef database update
+   ```
 
-### 3. Run the Frontend
-- Navigate to the client directory: `cd quickapp8.0.client`
-- Install dependencies:
-  ```bash
-  npm install
-  ```
-- Start the development server:
-  ```bash
-  npm run dev
-  ```
-- Access the application at `https://localhost:5173`.
+3. **Start Backend**
+   ```powershell
+   dotnet run
+   ```
 
-## 🔒 Security Note
-This project uses a development-only JWT secret. For production deployments, ensure you update the `JWT:Secret` in `appsettings.json` and use environment variables for sensitive configuration.
+4. **Start Frontend**
+   ```bash
+   cd ../quickapp8.0.client
+   npm install
+   npm run dev
+   ```
+
+---
+
+## 🔒 Security & Authentication
+This project uses **OpenIddict** for enterprise-level security. Authentication is handled via JWT tokens, ensuring stateless and secure communication between the React client and the .NET API.
 
 ## 📄 License
 This project is licensed under the MIT License - see the [LICENSE.txt](LICENSE.txt) file for details.
